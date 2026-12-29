@@ -56,7 +56,7 @@ export default async function Inicio() {
             </form>
             </div>
           </div>
-          <div className="-mb-10 h-56 overflow-hidden sm:h-72 md:-mb-4 md:h-[300px] lg:h-[360px]">
+          <div className="-mb-10 h-64 overflow-hidden sm:h-80 md:-mb-4 md:h-[360px] lg:h-[440px]">
             <Abanico />
           </div>
         </div>

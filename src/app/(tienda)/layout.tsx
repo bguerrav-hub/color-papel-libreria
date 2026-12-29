@@ -22,28 +22,31 @@ export default async function TiendaLayout({ children }: LayoutProps<"/">) {
   return (
     <>
       <header className="relative overflow-hidden bg-papel">
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 flex -translate-y-1/2 justify-between px-4 sm:px-8">
+        <div aria-hidden className="pointer-events-none absolute inset-0 hidden md:block">
           {[
-            { color: "text-verde", rotate: -15 },
-            { color: "text-amarillo", rotate: 25 },
-            { color: "text-rojo", rotate: -8 },
-            { color: "text-celeste", rotate: 18 },
-            { color: "text-azul", rotate: -22 },
-            { color: "text-[#8b5cf6]", rotate: 10 },
-            { color: "text-amarillo", rotate: -28 },
-            { color: "text-azul", rotate: 14 },
-            { color: "text-verde", rotate: -10 },
-            { color: "text-rojo", rotate: 20 },
-            { color: "text-[#f59e0b]", rotate: -18 },
-          ].map(({ color, rotate }, i) => (
-            <ManchaBlob key={i} className={`size-7 shrink-0 sm:size-9 ${color}`} style={{ transform: `rotate(${rotate}deg)` }} />
+            { color: "text-rojo", left: "-4%", top: "8%", size: 150, rotate: -10 },
+            { color: "text-verde", left: "15%", top: "-18%", size: 92, rotate: 15 },
+            { color: "text-[#f59e0b]", left: "23%", top: "28%", size: 78, rotate: -20 },
+            { color: "text-[#8b5cf6]", left: "31%", top: "-10%", size: 42, rotate: 30 },
+            { color: "text-azul", left: "35%", top: "20%", size: 112, rotate: 8 },
+            { color: "text-amarillo", left: "47%", top: "-12%", size: 100, rotate: -16 },
+            { color: "text-rojo", left: "41%", top: "68%", size: 22, rotate: 0 },
+            { color: "text-verde", left: "44%", top: "18%", size: 16, rotate: 0 },
+            { color: "text-[#f59e0b]", left: "52%", top: "55%", size: 18, rotate: 0 },
+            { color: "text-azul", left: "18%", top: "62%", size: 16, rotate: 0 },
+          ].map(({ color, left, top, size, rotate }, i) => (
+            <ManchaBlob
+              key={i}
+              className={`absolute ${color}`}
+              style={{ left, top, width: size, height: size, transform: `rotate(${rotate}deg)` }}
+            />
           ))}
         </div>
         <div className="contenido relative flex flex-wrap items-center gap-x-4 py-3">
           <Link
             href="/"
             aria-label="Color&Papel, inicio"
-            className="mr-auto flex min-h-11 items-center rounded-full bg-rojo px-4 font-titulo font-bold text-white"
+            className="mr-auto flex min-h-11 items-center rounded-xl bg-rojo px-4 font-titulo font-bold text-white"
           >
             Color&amp;Papel
           </Link>
