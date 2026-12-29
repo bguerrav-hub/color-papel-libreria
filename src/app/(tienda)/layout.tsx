@@ -20,7 +20,7 @@ export default async function TiendaLayout({ children }: LayoutProps<"/">) {
 
   return (
     <>
-      <header className="bg-amarillo">
+      <header className="border-b border-linea bg-papel">
         <div className="contenido flex flex-wrap items-center gap-x-4 py-2">
           <Link href="/" aria-label="Color&Papel, inicio" className="mr-auto flex min-h-11 items-center">
             <Logo />

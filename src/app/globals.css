@@ -1,20 +1,22 @@
 @import "tailwindcss";
 
-/* Colores de cartulina sobre papel blanco. */
+/* Sistema de diseño color&papel: azul marino profundo, acento magenta, cian terciario sobre papel claro. */
 @theme {
-  --color-tinta: #1b1a3f;
-  --color-gris: #5a5876;
-  --color-linea: #dfdde9;
-  --color-papel: #f5f4f9;
+  --color-tinta: #0b1c30;
+  --color-gris: #46464c;
+  --color-linea: #c7c6cd;
+  --color-papel: #f8f9ff;
+  --color-papel-bajo: #eff4ff;
   --color-amarillo: #f3b400;
-  --color-rojo: #e91663;
-  --color-azul: #0092a8;
-  --color-rosa: #ffc2dc;
+  --color-rojo: #e91e63;
+  --color-azul: #0098b2;
+  --color-rosa: #ffeced;
   --color-celeste: #a9e8ec;
   --color-verde: #0d7a48;
   --color-menta: #a8e6c1;
   --font-sans: var(--fuente-texto), system-ui, sans-serif;
   --font-titulo: var(--fuente-titulo), system-ui, sans-serif;
+  --font-mono: var(--fuente-mono), ui-monospace, monospace;
 }
 
 @layer base {
