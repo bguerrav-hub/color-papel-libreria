@@ -91,6 +91,38 @@ export function Dibujo({ icono, className = "" }: { icono: string; className?: s
   );
 }
 
+/** Manchas de pintura decorativas, para rellenar espacios junto al logo. */
+export function Manchas({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 220 60" className={className} aria-hidden>
+      <path d="M14 38q-12-10-2-22t26-4q10-10 22-2t4 22q12 8 2 20t-24 4q-10 10-22 2t-6-20z" fill="#e91e63" />
+      <circle cx="96" cy="20" r="14" fill="#f3b400" />
+      <path d="M130 44q-14-6-8-20t20-12q6-12 20-8t10 18q14 6 6 20t-22 8q-8 10-20 4t-6-10z" fill="#0098b2" />
+      <circle cx="196" cy="34" r="11" fill="#0d7a48" />
+      <circle cx="60" cy="46" r="7" fill="#a9e8ec" />
+    </svg>
+  );
+}
+
+/** Manchas de pintura en patrón repetible, para rellenar una franja completa (p.ej. el header). */
+export function ManchasFondo({ className = "" }: { className?: string }) {
+  return (
+    <svg className={className} preserveAspectRatio="xMidYMid slice" aria-hidden>
+      <defs>
+        <pattern id="manchas-fondo" width="112" height="72" patternUnits="userSpaceOnUse">
+          <circle cx="18" cy="38" r="17" fill="#e91e63" />
+          <circle cx="58" cy="14" r="11" fill="#f3b400" />
+          <circle cx="92" cy="52" r="14" fill="#0098b2" />
+          <circle cx="40" cy="62" r="8" fill="#0d7a48" />
+          <circle cx="78" cy="28" r="7" fill="#a9e8ec" />
+          <circle cx="4" cy="4" r="6" fill="#ffeced" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#manchas-fondo)" />
+    </svg>
+  );
+}
+
 /** Abanico de cartulinas de la portada. */
 export function Abanico() {
   const hojas = ["#0d7a48", "#1c58d9", "#a9d8ff", "#ffffff", "#ffb3cf", "#d81b43"];

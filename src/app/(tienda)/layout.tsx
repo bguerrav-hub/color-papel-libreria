@@ -20,10 +20,22 @@ export default async function TiendaLayout({ children }: LayoutProps<"/">) {
 
   return (
     <>
-      <header className="border-b border-linea bg-papel">
-        <div className="contenido flex flex-wrap items-center gap-x-4 py-2">
-          <Link href="/" aria-label="Color&Papel, inicio" className="mr-auto flex min-h-11 items-center">
-            <Logo />
+      <header className="relative overflow-hidden bg-papel">
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 flex -translate-y-1/2 justify-between px-4 sm:px-8">
+          {[
+            "bg-verde", "bg-amarillo", "bg-rojo", "bg-celeste", "bg-azul",
+            "bg-[#8b5cf6]", "bg-amarillo", "bg-azul", "bg-verde", "bg-rojo", "bg-[#f59e0b]",
+          ].map((c, i) => (
+            <span key={i} className={`size-6 shrink-0 rounded-full sm:size-8 ${c}`} />
+          ))}
+        </div>
+        <div className="contenido relative flex flex-wrap items-center gap-x-4 py-3">
+          <Link
+            href="/"
+            aria-label="Color&Papel, inicio"
+            className="mr-auto flex min-h-11 items-center rounded-full bg-rojo px-4 font-titulo font-bold text-white"
+          >
+            Color&amp;Papel
           </Link>
           <nav aria-label="Secciones" className="-mx-2 flex font-semibold max-md:order-last max-md:basis-full">
             {[
@@ -36,10 +48,13 @@ export default async function TiendaLayout({ children }: LayoutProps<"/">) {
               </Link>
             ))}
           </nav>
-          <Link href={usuario ? "/cuenta" : "/entrar"} className={`${enlace} font-semibold`}>
+          <Link
+            href={usuario ? "/cuenta" : "/entrar"}
+            className={`${enlace} rounded-full border border-linea px-4 font-semibold`}
+          >
             {usuario ? "Mi cuenta" : "Entrar"}
           </Link>
-          <Link href="/carrito" className="flex min-h-11 items-center gap-2 rounded-md bg-tinta px-3 font-semibold text-white hover:bg-azul sm:px-4">
+          <Link href="/carrito" className="flex min-h-11 items-center gap-2 rounded-full bg-tinta px-4 font-semibold text-white hover:bg-azul">
             Carrito
             {unidades > 0 ? (
               <span className="min-w-6 rounded-full bg-white px-1.5 text-center text-sm text-tinta">{unidades}</span>

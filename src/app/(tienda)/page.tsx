@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Abanico, Dibujo } from "@/components/dibujo";
 import { incluirCupos, ListaActividades } from "@/components/lista-actividades";
@@ -27,16 +28,25 @@ export default async function Inicio() {
     <>
       <section className="overflow-hidden bg-amarillo">
         <div className="contenido grid items-end gap-6 pt-8 md:grid-cols-2 md:pt-4">
-          <div className="self-center pb-2 md:pb-12">
-            <h1 className="text-4xl leading-[1.05] font-extrabold sm:text-5xl">
-              Todo para escribir, dibujar y crear
-            </h1>
-            <p className="mt-4 max-w-md text-lg">
-              Cuadernos, lápices, papeles y materiales de arte. Haz tu pedido aquí y retíralo en la librería o recíbelo en casa.
-            </p>
-            <form action="/catalogo" className="mt-6 flex max-w-md gap-2" role="search">
-              <input
-                type="search"
+          <div className="flex flex-col items-start gap-5 self-center pb-2 sm:flex-row sm:items-start md:pb-12">
+            <Image
+              src="/logo.png"
+              alt="Color&Papel Librería"
+              width={640}
+              height={640}
+              className="h-24 w-24 shrink-0 rounded-lg shadow-sm sm:h-28 sm:w-28 md:h-36 md:w-36"
+              priority
+            />
+            <div>
+              <h1 className="text-4xl leading-[1.05] font-extrabold sm:text-5xl">
+                Todo para escribir, dibujar y crear
+              </h1>
+              <p className="mt-4 max-w-md text-lg">
+                Cuadernos, lápices, papeles y materiales de arte. Haz tu pedido aquí y retíralo en la librería o recíbelo en casa.
+              </p>
+              <form action="/catalogo" className="mt-6 flex max-w-md gap-2" role="search">
+                <input
+                  type="search"
                 name="q"
                 aria-label="Buscar productos"
                 placeholder="Busca cuadernos, témperas…"
@@ -44,6 +54,7 @@ export default async function Inicio() {
               />
               <button className="boton">Buscar</button>
             </form>
+            </div>
           </div>
           <div className="-mb-16 h-72 sm:h-96 md:-mb-10 md:h-[440px]">
             <Abanico />
