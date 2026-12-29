@@ -34,7 +34,7 @@ export default async function Inicio() {
               alt="Color&Papel Librería"
               width={640}
               height={640}
-              className="h-24 w-24 shrink-0 rounded-lg shadow-sm sm:h-28 sm:w-28 md:h-36 md:w-36"
+              className="h-28 w-28 shrink-0 rounded-lg shadow-sm sm:h-32 sm:w-32 md:h-44 md:w-44"
               priority
             />
             <div>
@@ -56,7 +56,7 @@ export default async function Inicio() {
             </form>
             </div>
           </div>
-          <div className="-mb-16 h-72 sm:h-96 md:-mb-10 md:h-[440px]">
+          <div className="-mb-10 h-56 overflow-hidden sm:h-72 md:-mb-4 md:h-[300px] lg:h-[360px]">
             <Abanico />
           </div>
         </div>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Ayuda } from "@/components/ayuda";
+import { ManchaBlob } from "@/components/dibujo";
 import { Logo } from "@/components/logo";
 import { tienda } from "@/lib/tienda";
 import { enlacesContacto } from "@/server/asistente";
@@ -23,10 +24,19 @@ export default async function TiendaLayout({ children }: LayoutProps<"/">) {
       <header className="relative overflow-hidden bg-papel">
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 flex -translate-y-1/2 justify-between px-4 sm:px-8">
           {[
-            "bg-verde", "bg-amarillo", "bg-rojo", "bg-celeste", "bg-azul",
-            "bg-[#8b5cf6]", "bg-amarillo", "bg-azul", "bg-verde", "bg-rojo", "bg-[#f59e0b]",
-          ].map((c, i) => (
-            <span key={i} className={`size-6 shrink-0 rounded-full sm:size-8 ${c}`} />
+            { color: "text-verde", rotate: -15 },
+            { color: "text-amarillo", rotate: 25 },
+            { color: "text-rojo", rotate: -8 },
+            { color: "text-celeste", rotate: 18 },
+            { color: "text-azul", rotate: -22 },
+            { color: "text-[#8b5cf6]", rotate: 10 },
+            { color: "text-amarillo", rotate: -28 },
+            { color: "text-azul", rotate: 14 },
+            { color: "text-verde", rotate: -10 },
+            { color: "text-rojo", rotate: 20 },
+            { color: "text-[#f59e0b]", rotate: -18 },
+          ].map(({ color, rotate }, i) => (
+            <ManchaBlob key={i} className={`size-7 shrink-0 sm:size-9 ${color}`} style={{ transform: `rotate(${rotate}deg)` }} />
           ))}
         </div>
         <div className="contenido relative flex flex-wrap items-center gap-x-4 py-3">

@@ -104,21 +104,14 @@ export function Manchas({ className = "" }: { className?: string }) {
   );
 }
 
-/** Manchas de pintura en patrón repetible, para rellenar una franja completa (p.ej. el header). */
-export function ManchasFondo({ className = "" }: { className?: string }) {
+/** Una mancha de pintura irregular (no una esfera), para repetir con distintos colores y giros. */
+export function ManchaBlob({ className = "", style }: { className?: string; style?: React.CSSProperties }) {
   return (
-    <svg className={className} preserveAspectRatio="xMidYMid slice" aria-hidden>
-      <defs>
-        <pattern id="manchas-fondo" width="112" height="72" patternUnits="userSpaceOnUse">
-          <circle cx="18" cy="38" r="17" fill="#e91e63" />
-          <circle cx="58" cy="14" r="11" fill="#f3b400" />
-          <circle cx="92" cy="52" r="14" fill="#0098b2" />
-          <circle cx="40" cy="62" r="8" fill="#0d7a48" />
-          <circle cx="78" cy="28" r="7" fill="#a9e8ec" />
-          <circle cx="4" cy="4" r="6" fill="#ffeced" />
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#manchas-fondo)" />
+    <svg viewBox="0 0 40 40" className={className} style={style} aria-hidden>
+      <path
+        d="M20.5 3.4c6.9.9 11.9 4.8 14 11.3 2 6.3-.5 12.6-6.1 16.6-6.8 4.8-15.9 4.5-21.6-1.4-5-5.2-5.6-13-1.1-19C9.3 6 14.3 2.6 20.5 3.4z"
+        fill="currentColor"
+      />
     </svg>
   );
 }
