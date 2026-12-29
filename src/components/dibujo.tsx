@@ -91,53 +91,25 @@ export function Dibujo({ icono, className = "" }: { icono: string; className?: s
   );
 }
 
-/** Manchas de pintura decorativas, para rellenar espacios junto al logo. */
-export function Manchas({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 220 60" className={className} aria-hidden>
-      <path d="M14 38q-12-10-2-22t26-4q10-10 22-2t4 22q12 8 2 20t-24 4q-10 10-22 2t-6-20z" fill="#e91e63" />
-      <circle cx="96" cy="20" r="14" fill="#f3b400" />
-      <path d="M130 44q-14-6-8-20t20-12q6-12 20-8t10 18q14 6 6 20t-22 8q-8 10-20 4t-6-10z" fill="#0098b2" />
-      <circle cx="196" cy="34" r="11" fill="#0d7a48" />
-      <circle cx="60" cy="46" r="7" fill="#a9e8ec" />
-    </svg>
-  );
-}
-
-/** Una mancha de pintura irregular (no una esfera), para repetir con distintos colores y giros. */
-export function ManchaBlob({ className = "", style }: { className?: string; style?: React.CSSProperties }) {
-  return (
-    <svg viewBox="0 0 40 40" className={className} style={style} aria-hidden>
-      <path
-        d="M20.5 3.4c6.9.9 11.9 4.8 14 11.3 2 6.3-.5 12.6-6.1 16.6-6.8 4.8-15.9 4.5-21.6-1.4-5-5.2-5.6-13-1.1-19C9.3 6 14.3 2.6 20.5 3.4z"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
-
-/** Abanico de cartulinas de la portada. */
+/** Abanico de cartulinas y lápiz de la portada. */
 export function Abanico() {
-  const hojas = ["#0d7a48", "#1c58d9", "#a9d8ff", "#ffffff", "#ffb3cf", "#d81b43"];
   return (
-    <svg viewBox="0 0 520 400" className="h-full w-full overflow-visible" aria-hidden>
-      {hojas.map((color, i) => (
-        <g key={color} transform={`rotate(${-50 + i * 19} 270 430)`}>
-          <rect x="196" y="62" width="150" height="340" fill={T} opacity=".14" />
-          <rect x="190" y="56" width="150" height="340" fill={color} />
-          <path d="M190 56h150v9H190z" fill="#fff" opacity=".28" />
-        </g>
-      ))}
-      <g transform="rotate(24 330 260)">
-        <path d="M318 96h36v220l-18 46-18-46z" fill={T} opacity=".2" />
-        <rect x="308" y="66" width="36" height="24" rx="8" fill="#ff8fb5" />
-        <rect x="308" y="84" width="36" height="16" fill="#c9cddc" />
-        <path d="M308 92h36" stroke="#8d92ab" strokeWidth="3" />
-        <path d="M308 100h12v214h-12z" fill="#ffd84a" />
-        <path d="M320 100h12v214h-12z" fill="#ffc800" />
-        <path d="M332 100h12v214h-12z" fill="#dba400" />
-        <path d="M308 314h36l-18 46z" fill="#ffe3bd" />
-        <path d="M319.500 343h13l-6.500 17z" fill={T} />
+    <svg viewBox="0 0 360 280" className="h-auto w-full max-w-sm" role="img" aria-label="Hojas de papel de colores y lápiz amarillo">
+      <g transform="translate(180, 220)">
+        <rect x="-125" y="-140" width="95" height="165" rx="3" fill="#0B7A4B" transform="rotate(-42)" />
+        <rect x="-95" y="-165" width="95" height="175" rx="3" fill="#1D56D8" transform="rotate(-24)" />
+        <rect x="-65" y="-180" width="95" height="185" rx="3" fill="#9FD3F7" transform="rotate(-8)" />
+        <rect x="-35" y="-185" width="95" height="190" rx="3" fill="#FFFFFF" transform="rotate(8)" />
+        <rect x="-5" y="-175" width="95" height="180" rx="3" fill="#F9C6D7" transform="rotate(24)" />
+        <rect x="25" y="-160" width="95" height="170" rx="3" fill="#DF1748" transform="rotate(38)" />
+      </g>
+      <g transform="translate(238, 66) rotate(22)">
+        <rect x="0" y="0" width="24" height="16" rx="4" fill="#F9A8B8" />
+        <rect x="0" y="14" width="24" height="8" fill="#D1D5DB" />
+        <rect x="0" y="22" width="24" height="108" fill="#F4C400" />
+        <rect x="7" y="22" width="10" height="108" fill="#FBD338" />
+        <polygon points="0,130 24,130 12,158" fill="#F3D2B3" />
+        <polygon points="8,148 16,148 12,158" fill={T} />
       </g>
     </svg>
   );

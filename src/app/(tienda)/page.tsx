@@ -26,37 +26,39 @@ export default async function Inicio() {
 
   return (
     <>
-      <section className="overflow-hidden bg-amarillo">
-        <div className="contenido grid items-end gap-6 pt-8 md:grid-cols-2 md:pt-4">
-          <div className="flex flex-col items-start gap-5 self-center pb-2 sm:flex-row sm:items-start md:pb-12">
-            <Image
-              src="/logo.png"
-              alt="Color&Papel Librería"
-              width={640}
-              height={640}
-              className="h-28 w-28 shrink-0 rounded-lg shadow-sm sm:h-32 sm:w-32 md:h-44 md:w-44"
-              priority
-            />
-            <div>
+      <section className="border-b border-linea bg-amarillo">
+        <div className="contenido grid grid-cols-1 items-center gap-10 py-10 lg:grid-cols-12 lg:gap-8">
+          <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center lg:col-span-8">
+            <div className="shrink-0 rounded-md border border-linea bg-papel p-2">
+              <Image
+                src="/logo.png"
+                alt="Color&Papel Librería — Tu creatividad comienza aquí"
+                width={640}
+                height={640}
+                className="h-36 w-auto object-contain md:h-44"
+                priority
+              />
+            </div>
+            <div className="flex flex-1 flex-col gap-4">
               <h1 className="text-4xl leading-[1.05] font-extrabold sm:text-5xl">
                 Todo para escribir, dibujar y crear
               </h1>
-              <p className="mt-4 max-w-md text-lg">
+              <p className="max-w-md text-lg">
                 Cuadernos, lápices, papeles y materiales de arte. Haz tu pedido aquí y retíralo en la librería o recíbelo en casa.
               </p>
-              <form action="/catalogo" className="mt-6 flex max-w-md gap-2" role="search">
+              <form action="/catalogo" className="flex max-w-md gap-2" role="search">
                 <input
                   type="search"
-                name="q"
-                aria-label="Buscar productos"
-                placeholder="Busca cuadernos, témperas…"
-                className="campo min-w-0 border-tinta"
-              />
-              <button className="boton">Buscar</button>
-            </form>
+                  name="q"
+                  aria-label="Buscar productos"
+                  placeholder="Busca cuadernos, témperas…"
+                  className="campo min-w-0 border-tinta"
+                />
+                <button className="boton">Buscar</button>
+              </form>
             </div>
           </div>
-          <div className="-mb-10 h-64 overflow-hidden sm:h-80 md:-mb-4 md:h-[360px] lg:h-[440px]">
+          <div className="flex items-center justify-center lg:col-span-4 lg:justify-end">
             <Abanico />
           </div>
         </div>
