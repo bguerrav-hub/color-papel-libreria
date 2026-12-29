@@ -1,0 +1,69 @@
+import Link from "next/link";
+import { Ayuda } from "@/components/ayuda";
+import { Logo } from "@/components/logo";
+import { tienda } from "@/lib/tienda";
+import { enlacesContacto } from "@/server/asistente";
+import { usuarioActual } from "@/server/auth";
+import { verCarrito } from "@/server/carrito";
+
+export default async function TiendaLayout({ children }: LayoutProps<"/">) {
+  const [{ unidades }, usuario] = await Promise.all([verCarrito(), usuarioActual()]);
+  const enlace = "flex min-h-11 items-center px-2 underline-offset-4 hover:underline";
+  const contacto = [
+    tienda.direccion,
+    tienda.horario,
+    tienda.telefono && <a key="t" className="underline" href={`tel:${tienda.telefono.replace(/[^\d+]/g, "")}`}>{tienda.telefono}</a>,
+    tienda.whatsapp && <a key="w" className="underline" href={`https://wa.me/${tienda.whatsapp}`}>Escríbenos por WhatsApp</a>,
+    tienda.telegram && <a key="g" className="underline" href={`https://t.me/${encodeURIComponent(tienda.telegram)}`}>Escríbenos por Telegram</a>,
+    tienda.email && <a key="e" className="underline" href={`mailto:${tienda.email}`}>{tienda.email}</a>,
+  ].filter(Boolean);
+
+  return (
+    <>
+      <header className="bg-amarillo">
+        <div className="contenido flex flex-wrap items-center gap-x-4 py-2">
+          <Link href="/" aria-label="Color&Papel, inicio" className="mr-auto flex min-h-11 items-center">
+            <Logo />
+          </Link>
+          <nav aria-label="Secciones" className="-mx-2 flex font-semibold max-md:order-last max-md:basis-full">
+            {[
+              ["/catalogo", "Catálogo"],
+              ["/ofertas", "Ofertas"],
+              ["/actividades", "Talleres y eventos"],
+            ].map(([href, texto]) => (
+              <Link key={href} href={href} className={enlace}>
+                {texto}
+              </Link>
+            ))}
+          </nav>
+          <Link href={usuario ? "/cuenta" : "/entrar"} className={`${enlace} font-semibold`}>
+            {usuario ? "Mi cuenta" : "Entrar"}
+          </Link>
+          <Link href="/carrito" className="flex min-h-11 items-center gap-2 rounded-md bg-tinta px-3 font-semibold text-white hover:bg-azul sm:px-4">
+            Carrito
+            {unidades > 0 ? (
+              <span className="min-w-6 rounded-full bg-white px-1.5 text-center text-sm text-tinta">{unidades}</span>
+            ) : null}
+          </Link>
+        </div>
+      </header>
+      <main className="flex-1">{children}</main>
+      <footer className="mt-20 bg-tinta pt-10 pb-24 text-white">
+        <div className="contenido flex flex-wrap items-start justify-between gap-8">
+          <div>
+            <Logo />
+            <p className="mt-2 text-white/75">Librería y materiales de arte</p>
+          </div>
+          {contacto.length > 0 ? (
+            <ul className="space-y-1">
+              {contacto.map((c, i) => (
+                <li key={i}>{c}</li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      </footer>
+      <Ayuda contacto={enlacesContacto()} />
+    </>
+  );
+}

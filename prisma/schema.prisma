@@ -1,0 +1,211 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  CLIENTE
+  ADMIN
+}
+
+/// Clientes registrados y personas que administran la tienda.
+model User {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  name         String
+  phone        String?
+  passwordHash String
+  role         Role         @default(CLIENTE)
+  createdAt    DateTime     @default(now())
+  sessions     Session[]
+  orders       Order[]
+  enrollments  Enrollment[]
+}
+
+/// Solo se guarda el hash del token; el token vive en la cookie.
+model Session {
+  tokenHash String   @id
+  userId    String
+  expiresAt DateTime
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Category {
+  id       String    @id @default(cuid())
+  name     String    @unique
+  slug     String    @unique
+  /// Dibujo que se usa cuando un producto no tiene foto.
+  icon     String    @default("papel")
+  position Int       @default(0)
+  products Product[]
+}
+
+model Product {
+  id           String    @id @default(cuid())
+  name         String
+  slug         String    @unique
+  sku          String?   @unique
+  brand        String?
+  description  String    @default("")
+  /// Nombre, marca y código simplificados: "lapiz" encuentra "Lápices".
+  searchText   String    @default("")
+  /// Precio en centésimos de la moneda, para no perder exactitud.
+  priceCents   Int
+  /// Precio de oferta. Rige hasta offerEndsAt, o sin límite si está vacío.
+  offerCents   Int?
+  offerEndsAt  DateTime?
+  /// La oferta es solo para clientes registrados.
+  offerMembers Boolean   @default(false)
+  stock        Int       @default(0)
+  /// Con este stock o menos, el panel avisa que hay que reponer.
+  minStock     Int       @default(5)
+  active       Boolean   @default(true)
+  featured     Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  categoryId String
+  category   Category        @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  image      ProductImage?
+  items      OrderItem[]
+  movements  StockMovement[]
+
+  @@index([categoryId])
+  @@index([active, featured])
+}
+
+/// La foto va en la base para que la app funcione igual en cualquier hosting.
+model ProductImage {
+  id        String  @id @default(cuid())
+  mimeType  String
+  data      Bytes
+  productId String  @unique
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+enum OrderStatus {
+  PENDIENTE
+  CONFIRMADO
+  LISTO
+  ENTREGADO
+  CANCELADO
+}
+
+enum DeliveryMethod {
+  RETIRO
+  ENVIO
+}
+
+enum PaymentMethod {
+  EFECTIVO
+  TRANSFERENCIA
+}
+
+model Order {
+  id            String         @id @default(cuid())
+  /// Número corto para hablar del pedido con el cliente.
+  number        Int            @unique @default(autoincrement())
+  /// Va en el enlace público del pedido; no se puede adivinar.
+  publicToken   String         @unique
+  /// Evita que un doble clic cree dos pedidos.
+  checkoutKey   String         @unique
+  status        OrderStatus    @default(PENDIENTE)
+  customerName  String
+  customerPhone String
+  customerEmail String?
+  delivery      DeliveryMethod
+  address       String?
+  payment       PaymentMethod
+  paidAt        DateTime?
+  notes         String?
+  totalCents    Int
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  items         OrderItem[]
+  /// Vacío cuando compra alguien sin cuenta.
+  userId        String?
+  user          User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([status, createdAt])
+}
+
+/// Guarda nombre y precio del momento de la compra.
+model OrderItem {
+  id         String   @id @default(cuid())
+  name       String
+  priceCents Int
+  quantity   Int
+  orderId    String
+  order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId  String?
+  product    Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+enum MovementType {
+  INICIAL
+  VENTA
+  CANCELACION
+  INGRESO
+  AJUSTE
+}
+
+/// Historial de cada cambio de stock.
+model StockMovement {
+  id        String       @id @default(cuid())
+  type      MovementType
+  quantity  Int
+  note      String?
+  createdAt DateTime     @default(now())
+  productId String
+  product   Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, createdAt])
+}
+
+enum ActivityType {
+  EVENTO
+  TALLER
+  ACTIVIDAD
+}
+
+model Activity {
+  id          String       @id @default(cuid())
+  type        ActivityType
+  title       String
+  slug        String       @unique
+  description String       @default("")
+  place       String?
+  startsAt    DateTime
+  /// Cupos; vacío es sin límite.
+  capacity    Int?
+  /// 0 es gratis.
+  priceCents  Int          @default(0)
+  published   Boolean      @default(true)
+  createdAt   DateTime     @default(now())
+  enrollments Enrollment[]
+
+  @@index([published, startsAt])
+}
+
+/// Inscripción de un cliente a un evento, taller o actividad.
+model Enrollment {
+  id         String   @id @default(cuid())
+  createdAt  DateTime @default(now())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  activityId String
+  activity   Activity @relation(fields: [activityId], references: [id], onDelete: Restrict)
+
+  @@unique([activityId, userId])
+  @@index([userId])
+}
